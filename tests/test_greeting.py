@@ -9,6 +9,12 @@ class GreetingTests(unittest.TestCase):
     def test_surrounding_whitespace(self):
         self.assertEqual(greet("  Ada  "), "Hello, Ada!")
 
+    def test_surrounding_tabs_and_newlines(self):
+        self.assertEqual(greet("\t\nAda\n\t"), "Hello, Ada!")
+
+    def test_repeated_internal_spaces_are_preserved(self):
+        self.assertEqual(greet("Ada  Lovelace"), "Hello, Ada  Lovelace!")
+
     def test_unicode(self):
         self.assertEqual(greet("अमृत"), "Hello, अमृत!")
 
@@ -20,3 +26,11 @@ class GreetingTests(unittest.TestCase):
     def test_non_text_is_rejected(self):
         with self.assertRaises(TypeError):
             greet(None)
+
+    def test_integer_is_rejected(self):
+        with self.assertRaises(TypeError):
+            greet(42)
+
+    def test_list_is_rejected(self):
+        with self.assertRaises(TypeError):
+            greet(["Ada"])
