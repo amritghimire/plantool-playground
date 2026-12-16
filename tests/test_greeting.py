@@ -6,6 +6,9 @@ class GreetingTests(unittest.TestCase):
     def test_greeting(self):
         self.assertEqual(greet("Ada"), "Hello, Ada!")
 
+    def test_name_period_is_preserved(self):
+        self.assertEqual(greet("Ada B. Lee"), "Hello, Ada B. Lee!")
+
     def test_name_hyphen_is_preserved(self):
         self.assertEqual(greet("Ada-Lee"), "Hello, Ada-Lee!")
 
