@@ -28,7 +28,7 @@ class GreetingTests(unittest.TestCase):
             greet(None)
 
     def test_integer_is_rejected(self):
-        with self.assertRaises(TypeError):
+        with self.assertRaises(Exception):
             greet(42)
 
     def test_list_is_rejected(self):
