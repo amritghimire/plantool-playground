@@ -34,3 +34,11 @@ class GreetingTests(unittest.TestCase):
     def test_list_is_rejected(self):
         with self.assertRaises(TypeError):
             greet(["Ada"])
+
+    def test_bytes_are_rejected(self):
+        with self.assertRaises(TypeError):
+            greet(b"Ada")
+
+    def test_boolean_is_rejected(self):
+        with self.assertRaises(TypeError):
+            greet(True)
