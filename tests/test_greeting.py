@@ -42,10 +42,6 @@ class GreetingTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             greet(" \t\n ")
 
-    def test_non_text_is_rejected(self):
-        with self.assertRaises(TypeError):
-            greet(None)
-
     def test_none_is_rejected(self):
         with self.assertRaises(TypeError):
             greet(None)
