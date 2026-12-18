@@ -7,7 +7,10 @@ from . import greet
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="A tiny PlanTool workflow fixture")
+    parser = argparse.ArgumentParser(
+        description="A tiny PlanTool workflow fixture",
+        allow_abbrev=False,
+    )
     parser.add_argument("--json", action="store_true", help="emit the greeting as JSON")
     parser.add_argument("name")
     args = parser.parse_args()

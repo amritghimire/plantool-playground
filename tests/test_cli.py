@@ -63,6 +63,12 @@ class CliTests(unittest.TestCase):
                 self.assertEqual(result.stdout, "")
                 self.assertIn("unrecognized arguments: --unknown", result.stderr)
 
+    def test_abbreviated_json_option_is_rejected(self):
+        result = self.run_cli("--j", "Ada")
+        self.assertEqual(result.returncode, 2)
+        self.assertEqual(result.stdout, "")
+        self.assertIn("unrecognized arguments: --j", result.stderr)
+
     def test_extra_positional_argument(self):
         result = self.run_cli("Ada", "Lovelace")
         self.assertEqual(result.returncode, 2)
