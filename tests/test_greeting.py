@@ -27,8 +27,18 @@ class GreetingTests(unittest.TestCase):
     def test_repeated_internal_spaces_are_preserved(self):
         self.assertEqual(greet("Ada  Lovelace"), "Hello, Ada  Lovelace!")
 
+    def test_internal_newline_is_preserved(self):
+        self.assertEqual(greet("Ada\nLovelace"), "Hello, Ada\nLovelace!")
+
     def test_unicode(self):
         self.assertEqual(greet("अमृत"), "Hello, अमृत!")
+
+    def test_name_emoji_is_preserved(self):
+        self.assertEqual(greet("Ada 🚀"), "Hello, Ada 🚀!")
+
+    def test_long_name_is_preserved(self):
+        name = "A" * 200
+        self.assertEqual(greet(name), f"Hello, {name}!")
 
     def test_empty_is_rejected(self):
         for name in ("", " ", "\n"):
