@@ -16,13 +16,13 @@ class CliTests(unittest.TestCase):
     def test_success(self):
         result = self.run_cli("Ada")
         self.assertEqual(result.returncode, 0, result.stderr)
-        self.assertEqual(result.stdout, b"Hello, Ada!\n")
+        self.assertEqual(result.stdout.replace(b"\r\n", b"\n"), b"Hello, Ada!\n")
         self.assertEqual(result.stderr, b"")
 
     def test_name_with_surrounding_whitespace(self):
         result = self.run_cli("  Ada  ")
         self.assertEqual(result.returncode, 0, result.stderr)
-        self.assertEqual(result.stdout, b"Hello, Ada!\n")
+        self.assertEqual(result.stdout.replace(b"\r\n", b"\n"), b"Hello, Ada!\n")
         self.assertEqual(result.stderr, b"")
 
     def test_json_name_with_surrounding_whitespace(self):
@@ -51,7 +51,8 @@ class CliTests(unittest.TestCase):
                 result = self.run_cli(*options, " ")
                 self.assertEqual(result.returncode, 2)
                 self.assertEqual(result.stdout, b"")
-                self.assertTrue(result.stderr.endswith(b"error: name must not be empty\n"))
+                stderr = result.stderr.replace(b"\r\n", b"\n")
+                self.assertTrue(stderr.endswith(b"error: name must not be empty\n"))
 
     @unittest.skipUnless(os.name == "posix", "requires byte-valued process arguments")
     def test_unencodable_name(self):
@@ -61,7 +62,8 @@ class CliTests(unittest.TestCase):
                 result = self.run_cli(*options, b"Ada\xff", env=env)
                 self.assertEqual(result.returncode, 2)
                 self.assertEqual(result.stdout, b"")
-                self.assertTrue(result.stderr.endswith(b"error: name must be valid UTF-8\n"))
+                stderr = result.stderr.replace(b"\r\n", b"\n")
+                self.assertTrue(stderr.endswith(b"error: name must be valid UTF-8\n"))
 
     def test_missing_name(self):
         for options in ((), ("--json",)):
