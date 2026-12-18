@@ -18,6 +18,9 @@ class GreetingTests(unittest.TestCase):
     def test_name_punctuation_is_preserved(self):
         self.assertEqual(greet("O'Brien-Smith"), "Hello, O'Brien-Smith!")
 
+    def test_name_apostrophe_is_preserved(self):
+        self.assertEqual(greet("O'Brien"), "Hello, O'Brien!")
+
     def test_surrounding_whitespace(self):
         self.assertEqual(greet("  Ada  "), "Hello, Ada!")
 
@@ -35,7 +38,15 @@ class GreetingTests(unittest.TestCase):
             with self.subTest(name=name), self.assertRaisesRegex(ValueError, "empty"):
                 greet(name)
 
+    def test_mixed_whitespace_only_is_rejected(self):
+        with self.assertRaises(ValueError):
+            greet(" \t\n ")
+
     def test_non_text_is_rejected(self):
+        with self.assertRaises(TypeError):
+            greet(None)
+
+    def test_none_is_rejected(self):
         with self.assertRaises(TypeError):
             greet(None)
 
